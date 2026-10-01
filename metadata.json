@@ -1,0 +1,6 @@
+{
+  "name": "Real Assessoria Contábil",
+  "description": "Assessoria contábil moderna e consultiva, planejamento tributário e inteligência fiscal de alta performance. Localizada na Rua Batista de Carvalho 12-72. Telefone: (14) 99772-7466.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
