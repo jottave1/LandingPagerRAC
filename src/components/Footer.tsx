@@ -43,6 +43,7 @@ export function Footer() {
             <ul className="space-y-2">
               <li><a href="#servicos" className="hover:text-white transition-colors">Cardápio de Serviços</a></li>
               <li><a href="#blog" className="hover:text-white transition-colors">Blog & Notícias</a></li>
+              <li><a href="#escritorio" className="hover:text-white transition-colors">Nosso Escritório (Bauru)</a></li>
               <li><a href="#faq" className="hover:text-white transition-colors">FAQ</a></li>
             </ul>
           </div>

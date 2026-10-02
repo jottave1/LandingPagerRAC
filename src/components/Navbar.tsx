@@ -12,6 +12,7 @@ export function Navbar({ onOpenDiagnostic }: NavbarProps) {
   const navLinks = [
     { label: 'Serviços', href: '#servicos' },
     { label: 'Blog & Notícias', href: '#blog' },
+    { label: 'Nosso Escritório', href: '#escritorio' },
     { label: 'FAQ', href: '#faq' },
   ];
 

@@ -3,6 +3,7 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ServicesSection } from './components/ServicesSection';
 import { BlogSection } from './components/BlogSection';
+import { LocationSection } from './components/LocationSection';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
@@ -31,6 +32,9 @@ export default function App() {
 
         {/* Blog & Notícias Fiscais */}
         <BlogSection />
+
+        {/* Sede Física & Atendimento Presencial */}
+        <LocationSection />
 
         {/* FAQ (Perguntas Frequentes) */}
         <FaqSection />
