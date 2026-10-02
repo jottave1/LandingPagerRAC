@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import calcAccountingImg from '../assets/images/calc_accounting_1790961271754.jpg';
 
 interface HeroProps {
@@ -7,6 +7,14 @@ interface HeroProps {
 
 export function Hero({ onOpenDiagnostic }: HeroProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [timerKey, setTimerKey] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+
+  // Refs para controle de toque (touch) e arraste com mouse
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const mouseStartX = useRef<number | null>(null);
+  const isMouseDown = useRef<boolean>(false);
 
   const slides = [
     {
@@ -63,22 +71,117 @@ export function Hero({ onOpenDiagnostic }: HeroProps) {
     }
   ];
 
-  // Transição 100% automática a cada 5 segundos
+  // Navegação
+  const nextSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+  }, [slides.length]);
+
+  const prevSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  }, [slides.length]);
+
+  const resetTimer = useCallback(() => {
+    setTimerKey((k) => k + 1);
+  }, []);
+
+  const handleNext = useCallback(() => {
+    nextSlide();
+    resetTimer();
+  }, [nextSlide, resetTimer]);
+
+  const handlePrev = useCallback(() => {
+    prevSlide();
+    resetTimer();
+  }, [prevSlide, resetTimer]);
+
+  const goToSlide = (idx: number) => {
+    setCurrentSlide(idx);
+    resetTimer();
+  };
+
+  // Transição automática a cada 6 segundos (reiniciada se o usuário interagir)
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 5000);
+    }, 6000);
     return () => clearInterval(timer);
-  }, [slides.length]);
+  }, [slides.length, timerKey]);
+
+  // Gestos de Touch (Celular / Tablet)
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null || touchStartY.current === null) return;
+    const endX = e.changedTouches[0].clientX;
+    const endY = e.changedTouches[0].clientY;
+    const deltaX = endX - touchStartX.current;
+    const deltaY = endY - touchStartY.current;
+
+    // Detecta se o movimento foi predominantemente horizontal e superior a 35px
+    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 35) {
+      if (deltaX < 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
+    }
+
+    touchStartX.current = null;
+    touchStartY.current = null;
+  };
+
+  // Gestos de Arraste com Mouse (Desktop)
+  const handleMouseDown = (e: React.MouseEvent) => {
+    // Não interfere em cliques em botões ou links
+    if ((e.target as HTMLElement).closest('button, a')) return;
+    mouseStartX.current = e.clientX;
+    isMouseDown.current = true;
+    setIsDragging(true);
+  };
+
+  const handleMouseUp = (e: React.MouseEvent) => {
+    if (!isMouseDown.current || mouseStartX.current === null) {
+      isMouseDown.current = false;
+      setIsDragging(false);
+      return;
+    }
+    const deltaX = e.clientX - mouseStartX.current;
+    if (Math.abs(deltaX) > 40) {
+      if (deltaX < 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
+    }
+    isMouseDown.current = false;
+    setIsDragging(false);
+    mouseStartX.current = null;
+  };
+
+  const handleMouseLeave = () => {
+    isMouseDown.current = false;
+    setIsDragging(false);
+    mouseStartX.current = null;
+  };
 
   const activeSlide = slides[currentSlide];
 
   return (
     <section 
-      className="relative w-full overflow-hidden bg-white select-none border-b border-slate-200"
+      className={`relative w-full overflow-hidden bg-white select-none border-b border-slate-200 group ${
+        isDragging ? 'cursor-grabbing' : 'cursor-grab'
+      }`}
       aria-label="Destaques Principais Real Assessoria Contábil"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      onMouseDown={handleMouseDown}
+      onMouseUp={handleMouseUp}
+      onMouseLeave={handleMouseLeave}
     >
-      {/* Banner Principal ocupando a tela inteira (100vh menos a altura da Navbar) */}
+      {/* Banner Principal ocupando a tela inteira */}
       <div className="relative min-h-[calc(100vh-5rem)] min-h-[calc(100dvh-5rem)] flex items-center bg-white">
         
         {/* Camada das Fotos Corporativas posicionadas à direita */}
@@ -94,7 +197,8 @@ export function Hero({ onOpenDiagnostic }: HeroProps) {
               <img
                 src={slide.imageSrc}
                 alt={slide.title}
-                className="w-full h-full object-cover object-center lg:object-top"
+                draggable={false}
+                className="w-full h-full object-cover object-center lg:object-top pointer-events-none select-none"
               />
               
               {/* Fade suave que conecta a foto ao fundo 100% branco do texto */}
@@ -111,12 +215,12 @@ export function Hero({ onOpenDiagnostic }: HeroProps) {
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 py-16 lg:py-24">
           <div className="max-w-xl lg:max-w-2xl">
             
-            {/* Título Principal com contraste absoluto (Slate-900) */}
+            {/* Título Principal com contraste absoluto */}
             <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-slate-900 tracking-tight mb-6 leading-[1.12]">
               {activeSlide.title}
             </h1>
 
-            {/* Texto Descritivo Autoral com contraste perfeito (Slate-600) */}
+            {/* Texto Descritivo Autoral */}
             <p className="text-base sm:text-lg lg:text-[19px] text-slate-700 leading-relaxed mb-10 max-w-xl font-normal">
               {activeSlide.descriptionHtml}
             </p>
@@ -141,7 +245,7 @@ export function Hero({ onOpenDiagnostic }: HeroProps) {
             <button
               key={s.id}
               type="button"
-              onClick={() => setCurrentSlide(index)}
+              onClick={() => goToSlide(index)}
               aria-label={`Ir para slide ${index + 1}`}
               className={`transition-all rounded-full cursor-pointer ${
                 index === currentSlide

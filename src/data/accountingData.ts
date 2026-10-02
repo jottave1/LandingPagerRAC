@@ -31,6 +31,8 @@ export interface BlogPost {
   readTime: string;
   date: string;
   category: string;
+  sourceName: string;
+  sourceUrl: string;
   content: string[];
   keyTakeaways: string[];
 }
@@ -256,6 +258,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '5 min de leitura',
     date: 'Outubro 2026',
     category: 'Tributário',
+    sourceName: 'Ministério da Fazenda',
+    sourceUrl: 'https://www.gov.br/fazenda/pt-br/assuntos/reforma-tributaria',
     content: [
       'A transição para o IBS (Imposto sobre Bens e Serviços) e a CBS (Contribuição sobre Bens e Serviços) entra em fases decisivas. Empresas que não prepararem seus sistemas de faturamento e classificação fiscal correm risco de perda de competitividade.',
       'O principal ponto de atenção reside no creditamento irrestrito de insumos. Enquanto anteriormente certos serviços não geravam crédito, a não-cumulatividade plena exigirá parametrização contábil rigorosa para garantir a tomada integral de créditos.',
@@ -274,6 +278,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '4 min de leitura',
     date: 'Outubro 2026',
     category: 'Economia Fiscal',
+    sourceName: 'Receita Federal',
+    sourceUrl: 'https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/declaracoes-e-demonstrativos/pgdas-d-e-defis/simples-nacional',
     content: [
       'Diversas atividades intelectuais e técnicas são enquadradas inicialmente no Anexo V do Simples Nacional, iniciando com uma alíquota pesada de 15,5%.',
       'No entanto, a legislação prevê que, se a razão entre a folha de pagamento (incluindo pró-labore dos sócios e encargos) e a receita bruta dos últimos 12 meses for igual ou superior a 28%, a empresa passa a ser tributada pelo Anexo III, com alíquota inicial de apenas 6%.',
@@ -292,6 +298,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '6 min de leitura',
     date: 'Setembro 2026',
     category: 'Gestão Financeira',
+    sourceName: 'Sebrae Nacional',
+    sourceUrl: 'https://sebrae.com.br/sites/PortalSebrae/artigos/gestao-financeira',
     content: [
       'Contratar um assistente financeiro próprio envolve salário, encargos trabalhistas (INSS, FGTS), 13º, férias, equipamentos, licenças de software e custos de rescisão em caso de rotatividade.',
       'Com o BPO Financeiro da Real Assessoria Contábil, você conta com uma equipe multidisciplinar treinada, processos padronizados de conferência dupla contra fraudes e software de ponta incluso no pacote.',
@@ -310,6 +318,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '5 min de leitura',
     date: 'Setembro 2026',
     category: 'Regularização Fiscal',
+    sourceName: 'Portal e-CAC / RFB',
+    sourceUrl: 'https://cav.receita.fazenda.gov.br/',
     content: [
       'Todos os anos, a Receita Federal e as Secretarias de Fazenda Estaduais emitem Termos de Exclusão do Simples Nacional para empresas com débitos em aberto.',
       'A exclusão do regime simplificado obriga a empresa a recolher impostos pelo Lucro Presumido ou Real, gerando aumentos dramáticos na carga tributária e perda de competitividade.',
@@ -328,6 +338,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '4 min de leitura',
     date: 'Agosto 2026',
     category: 'Planejamento Societário',
+    sourceName: 'Conselho Federal de Contabilidade',
+    sourceUrl: 'https://cfc.org.br/',
     content: [
       'A distribuição de lucros é um dos maiores benefícios tributários para os sócios de empresas no Brasil, sendo atualmente 100% isenta de cobrança de Imposto de Renda Pessoa Física (IRPF).',
       'Porém, para usufruir da isenção total sobre valores acima da presunção de lucro, a empresa precisa ter contabilidade regular com escrituração contábil (balanço e DRE assinados por contador habilitado).',
@@ -346,6 +358,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '5 min de leitura',
     date: 'Agosto 2026',
     category: 'Restituição Fiscal',
+    sourceName: 'Portal Tributário',
+    sourceUrl: 'https://www.portaltributario.com.br/artigos/monofasico.htm',
     content: [
       'No regime monofásico, os tributos de PIS e COFINS são recolhidos de forma concentrada pelo fabricante ou importador. Por isso, quando o comércio revende esses produtos, ele não deve pagar PIS/COFINS novamente.',
       'Na prática, a imensa maioria das pequenas e médias empresas calcula a guia do Simples sobre o faturamento total sem segregar os itens monofásicos, pagando imposto em duplicidade mês após mês.',
@@ -364,6 +378,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '6 min de leitura',
     date: 'Julho 2026',
     category: 'Gestão Trabalhista',
+    sourceName: 'Tribunal Superior do Trabalho',
+    sourceUrl: 'https://www.tst.jus.br/',
     content: [
       'A pejotização sem planejamento adequado é um dos motivos mais frequentes de processos na Justiça do Trabalho. A caracterização de vínculo empregatício ocorre quando há habitualidade, subordinação direta e pessoalidade.',
       'Orientamos as empresas clientes a estruturarem contratos de prestação de serviços claros, com entregas por marcos ou projetos, sem exigência de exclusividade ou controle rígido de ponto para parceiros PJ.',
@@ -401,12 +417,6 @@ export const FAQ_DATA: FaqItem[] = [
     category: 'Planejamento Tributário',
     question: 'Como a assessoria consegue reduzir os impostos da minha empresa?',
     answer: 'Através de elisão fiscal (prática 100% legal). Analisamos o CNAE mais adequado, aplicamos benefícios e deduções fiscais vigentes, calculamos a viabilidade do Fator R no Simples e comparamos se o Lucro Presumido ou Real traria menor desembolso financeiro para sua atividade.'
-  },
-  {
-    id: 'faq-5',
-    category: 'BPO Financeiro',
-    question: 'Se eu contratar o BPO Financeiro, a contabilidade tem acesso à minha conta bancária?',
-    answer: 'Não! Nós nunca realizamos movimentações diretas de dinheiro. Nossa equipe prepara os agendamentos de pagamentos no seu internet banking como operadora e o sócio/titular da empresa é quem faz a aprovação final e autorização bancária.'
   },
   {
     id: 'faq-6',

@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { 
   MapPin, 
   Clock, 
-  Phone, 
   Mail, 
   Navigation, 
   Coffee, 
@@ -10,8 +9,7 @@ import {
   Copy, 
   Check, 
   ExternalLink,
-  MessageCircle,
-  Building2
+  MessageCircle
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/accountingData';
 
@@ -34,11 +32,6 @@ export function LocationSection() {
         
         {/* Section Header */}
         <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200/60 text-xs font-bold text-rose-600 uppercase tracking-wider mb-3">
-            <Building2 className="w-3.5 h-3.5 text-rose-500" />
-            <span>Sede Física & Atendimento Presencial</span>
-          </div>
-          
           <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
             Venha tomar um café em nosso escritório no centro de Bauru
           </h2>
@@ -114,48 +107,22 @@ export function LocationSection() {
               </div>
             </div>
 
-            {/* Grid com Horários e Contato */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              
-              <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-lg bg-amber-50 border border-amber-100 flex items-center justify-center shrink-0 text-amber-600">
-                  <Clock className="w-5 h-5" />
+            {/* Card com Horário de Atendimento */}
+            <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-lg bg-amber-50 border border-amber-100 flex items-center justify-center shrink-0 text-amber-600">
+                <Clock className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-0.5">
+                  Horário de Atendimento
                 </div>
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-0.5">
-                    Horário de Atendimento
-                  </div>
-                  <div className="text-sm font-bold text-slate-900">
-                    Segunda a Sexta
-                  </div>
-                  <div className="text-xs text-slate-600">
-                    08:00 às 18:00 (sem fechar para almoço)
-                  </div>
+                <div className="text-sm font-bold text-slate-900">
+                  Segunda a Sexta
+                </div>
+                <div className="text-xs text-slate-600">
+                  08:00 às 18:00 (sem fechar para almoço)
                 </div>
               </div>
-
-              <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center shrink-0 text-emerald-600">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-0.5">
-                    Telefone & WhatsApp
-                  </div>
-                  <a 
-                    href={COMPANY_INFO.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-bold text-slate-900 hover:text-rose-600 transition-colors block"
-                  >
-                    {COMPANY_INFO.phoneDisplay}
-                  </a>
-                  <div className="text-xs text-slate-600">
-                    Canal direto com contadores
-                  </div>
-                </div>
-              </div>
-
             </div>
 
             {/* Botão de Agendamento Presencial */}

@@ -13,7 +13,7 @@ export function FaqSection() {
     { key: 'Abertura de Empresa', label: 'Abertura de Empresa' },
     { key: 'Atendimento & Suporte', label: 'Atendimento' },
     { key: 'Planejamento Tributário', label: 'Planejamento Fiscal' },
-    { key: 'BPO Financeiro', label: 'BPO Financeiro' },
+    { key: 'Serviços & Contratos', label: 'Contratos & Cancelamento' },
   ];
 
   const filteredFaq = FAQ_DATA.filter((item) => {
