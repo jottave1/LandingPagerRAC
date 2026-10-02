@@ -21,7 +21,7 @@ export function Footer() {
                 onError={(e) => {
                   (e.currentTarget as HTMLImageElement).src = COMPANY_INFO.logoRemoteUrl;
                 }}
-                className="h-10 w-auto object-contain bg-white p-1 rounded-md"
+                className="h-12 sm:h-14 w-auto object-contain bg-white p-1 rounded-md shadow-xs"
               />
               <span className="text-xl font-bold tracking-tight text-white group-hover:text-rose-400 transition-colors">
                 Real Assessoria Contábil

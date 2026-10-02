@@ -63,7 +63,7 @@ export default function App() {
                   onError={(e) => {
                     (e.currentTarget as HTMLImageElement).src = COMPANY_INFO.logoRemoteUrl;
                   }}
-                  className="h-9 w-auto object-contain rounded"
+                  className="h-11 w-auto object-contain rounded"
                 />
                 <h3 id="diagnostic-modal-title" className="text-base sm:text-lg font-bold text-slate-900">
                   Diagnóstico Fiscal & Contábil

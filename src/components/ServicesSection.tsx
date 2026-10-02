@@ -1,241 +1,211 @@
-import { useState } from 'react';
 import { 
-  SERVICES_DATA, 
-  ServiceItem, 
-  COMPANY_INFO 
-} from '../data/accountingData';
-import { 
-  Briefcase, 
-  CheckCircle, 
-  ArrowRight, 
-  PieChart, 
+  Building2, 
+  Calculator, 
+  Receipt, 
   Users, 
-  Building, 
-  ShieldAlert, 
-  TrendingUp,
-  X 
+  TrendingUp, 
+  ShieldCheck, 
+  Check, 
+  ArrowRight,
+  MessageCircle,
+  HelpCircle
 } from 'lucide-react';
+import { COMPANY_INFO } from '../data/accountingData';
 
 interface ServicesSectionProps {
   onSelectServiceForProposal?: (serviceName: string) => void;
 }
 
 export function ServicesSection({ onSelectServiceForProposal }: ServicesSectionProps) {
-  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
-  const [activeCategory, setActiveCategory] = useState<string>('todos');
-
-  const categories = [
-    { key: 'todos', label: 'Todos os Serviços' },
-    { key: 'fiscal', label: 'Fiscal & Tributário' },
-    { key: 'legalizacao', label: 'Abertura & Regularização' },
-    { key: 'rh', label: 'Departamento Pessoal' },
+  // 6 Serviços simplificados com elementos visuais na cor vermelha da Real Assessoria
+  const simplifiedServices = [
+    {
+      id: 'abertura',
+      title: 'Abertura & Troca de Contador',
+      badge: 'Honorários Bonificados',
+      icon: Building2,
+      simpleDescription: 'Abra seu CNPJ com rapidez ou migre de contador sem dor de cabeça e com suporte presencial em Bauru.',
+      items: [
+        'Abertura de CNPJ e registro na Junta Comercial',
+        'Escolha do regime certo para pagar menos imposto',
+        'Transição sem custo se você já tem contador'
+      ],
+      whatsappText: 'Olá! Gostaria de abrir meu CNPJ ou migrar de contador com a Real Assessoria.'
+    },
+    {
+      id: 'planejamento',
+      title: 'Planejamento Tributário',
+      badge: 'Redução Legal de Custos',
+      icon: Calculator,
+      simpleDescription: 'Análise minuciosa para enquadrar sua empresa no melhor regime (Simples, Presumido ou Real) e pagar só o justo.',
+      items: [
+        'Cálculo e emissão correta de todas as guias de impostos',
+        'Redução legal de impostos através de regras fiscais',
+        'Proteção contra multas e notificações da Receita'
+      ],
+      whatsappText: 'Olá! Gostaria de uma avaliação para reduzir os impostos da minha empresa.'
+    },
+    {
+      id: 'recuperacao',
+      title: 'Recuperação de Impostos',
+      badge: 'Dinheiro de Volta no Caixa',
+      icon: Receipt,
+      simpleDescription: 'Revisamos os últimos 5 anos de notas para identificar impostos pagos a mais e devolver o dinheiro para a sua conta.',
+      items: [
+        'Auditoria gratuita das notas fiscais dos últimos 60 meses',
+        'Especial para farmácias, autopeças, mercados e comércio',
+        'Você só paga se houver dinheiro recuperado'
+      ],
+      whatsappText: 'Olá! Gostaria de saber mais sobre a recuperação de impostos dos últimos 5 anos.'
+    },
+    {
+      id: 'rh',
+      title: 'Folha de Pagamento & RH',
+      badge: 'Zero Risco Trabalhista',
+      icon: Users,
+      simpleDescription: 'Cuidamos de tudo relacionado aos seus funcionários: contratações, holerites, férias e rescisões dentro da lei.',
+      items: [
+        'Emissão de folha de pagamento e holerites mensais',
+        'Controle de férias, 13º salário e admissões/demissões',
+        'Envio 100% correto de todas as obrigações do eSocial'
+      ],
+      whatsappText: 'Olá! Gostaria de uma proposta para a gestão da folha de pagamento da minha equipe.'
+    },
+    {
+      id: 'consultoria',
+      title: 'Contabilidade Consultiva & BPO',
+      badge: 'Gestão Inteligente',
+      icon: TrendingUp,
+      simpleDescription: 'Relatórios fáceis de ler para você saber se seu negócio está lucrando, onde cortar gastos e como precificar melhor.',
+      items: [
+        'DRE simples que mostra o lucro real da operação',
+        'Reuniões de acompanhamento com contador sênior',
+        'Apoio em decisões financeiras e crédito bancário'
+      ],
+      whatsappText: 'Olá! Quero conhecer mais sobre a Contabilidade Consultiva da Real Assessoria.'
+    },
+    {
+      id: 'regularizacao',
+      title: 'Regularização de CNPJ & Dívidas',
+      badge: 'CNPJ Limpo & Seguro',
+      icon: ShieldCheck,
+      simpleDescription: 'Resolvemos pendências fiscais na Receita, parcelamos dívidas e emitimos Certidões Negativas (CND) para seu negócio.',
+      items: [
+        'Varredura completa de pendências fiscais no e-CAC',
+        'Negociação e parcelamento de débitos tributários',
+        'Emissão de Certidões Negativas para licitações e bancos'
+      ],
+      whatsappText: 'Olá! Preciso regularizar meu CNPJ e parcelar pendências fiscais.'
+    }
   ];
 
-  const filteredServices = SERVICES_DATA.filter((srv) => {
-    if (activeCategory === 'todos') return true;
-    if (activeCategory === 'fiscal') return srv.id === 'gestao-tributaria' || srv.id === 'contabilidade-consultiva' || srv.id === 'recuperacao-tributaria';
-    if (activeCategory === 'legalizacao') return srv.id === 'abertura-migracao' || srv.id === 'regularizacao-certidoes';
-    if (activeCategory === 'rh') return srv.id === 'departamento-pessoal';
-    return true;
-  });
-
-  const getServiceIcon = (id: string) => {
-    switch (id) {
-      case 'abertura-migracao':
-        return <Building className="w-5 h-5 text-rose-500" />;
-      case 'gestao-tributaria':
-        return <PieChart className="w-5 h-5 text-rose-500" />;
-      case 'recuperacao-tributaria':
-        return <TrendingUp className="w-5 h-5 text-rose-500" />;
-      case 'departamento-pessoal':
-        return <Users className="w-5 h-5 text-rose-500" />;
-      case 'contabilidade-consultiva':
-        return <Briefcase className="w-5 h-5 text-rose-500" />;
-      case 'regularizacao-certidoes':
-        return <ShieldAlert className="w-5 h-5 text-rose-500" />;
-      default:
-        return <Briefcase className="w-5 h-5 text-rose-500" />;
-    }
-  };
-
   return (
-    <section id="servicos" className="py-16 lg:py-24 bg-white border-b border-slate-100">
+    <section id="servicos" className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="max-w-3xl mb-12">
-          <div className="text-xs font-semibold text-rose-600 uppercase tracking-wider mb-2">
-            Cardápio Completo de Soluções
-          </div>
+        {/* Cabeçalho Claro e Direto */}
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-50 text-red-800 border border-red-200 mb-3">
+            O que fazemos por você
+          </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
-            Serviços contábeis sob medida para cada estágio do seu negócio
+            Serviços contábeis simples, práticos e sem complicação
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Elimine gargalos operacionais e proteja o patrimônio dos sócios com uma equipe técnica sênior cuidando de cada detalhe.
+          <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Elimine a burocracia, reduza impostos legalmente e tenha um contador de verdade ao seu lado sempre que precisar.
           </p>
-
-          {/* Category Tabs (Segmented control buttons) */}
-          <div className="flex flex-wrap items-center gap-1.5 mt-8 p-1.5 bg-slate-100/80 rounded-xl max-w-fit">
-            {categories.map((cat) => (
-              <button
-                key={cat.key}
-                onClick={() => setActiveCategory(cat.key)}
-                className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
-                  activeCategory === cat.key
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
         </div>
 
-        {/* Services Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredServices.map((srv) => (
-            <div
-              key={srv.id}
-              className="bg-white rounded-2xl border border-slate-200/90 p-6 flex flex-col justify-between hover:border-slate-300 hover:shadow-md transition-all group"
-            >
-              <div>
-                {/* Header with Icon and Highlight */}
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center">
-                    {getServiceIcon(srv.id)}
-                  </div>
-                  {srv.highlight && (
-                    <span className="text-[11px] font-semibold text-rose-600 bg-rose-50/80 px-2 py-0.5 rounded border border-rose-100">
-                      {srv.highlight}
-                    </span>
-                  )}
-                </div>
-
-                {/* Unboxed category metadata */}
-                <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-1">
-                  {srv.category}
-                </div>
-
-                {/* Title */}
-                <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-rose-600 transition-colors">
-                  {srv.title}
-                </h3>
-
-                {/* Subtitle */}
-                <p className="text-xs text-slate-600 leading-relaxed mb-5">
-                  {srv.subtitle}
-                </p>
-
-                {/* Key Deliverables */}
-                <div className="space-y-2 pt-4 border-t border-slate-100 mb-6">
-                  {srv.deliverables.slice(0, 3).map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-2 text-xs text-slate-600">
-                      <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                      <span>{item}</span>
+        {/* Grade Simplificada dos 6 Serviços Principais */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          {simplifiedServices.map((srv) => {
+            const IconComponent = srv.icon;
+            return (
+              <div
+                key={srv.id}
+                className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-red-200 transition-all group"
+              >
+                <div>
+                  {/* Topo do Card: Ícone e Badge em Vermelho Equilibrado */}
+                  <div className="flex items-center justify-between gap-3 mb-5">
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-red-50 text-red-700 border border-red-200/70 transition-transform group-hover:scale-105 shadow-2xs">
+                      <IconComponent className="w-6 h-6" />
                     </div>
-                  ))}
+                    <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-50 text-red-800 border border-red-200">
+                      {srv.badge}
+                    </span>
+                  </div>
+
+                  {/* Título do Serviço com hover em Vermelho */}
+                  <h3 className="text-xl font-bold text-slate-900 mb-2.5 group-hover:text-red-700 transition-colors">
+                    {srv.title}
+                  </h3>
+
+                  {/* Descrição em linguagem simples */}
+                  <p className="text-sm text-slate-600 leading-relaxed mb-6 font-normal">
+                    {srv.simpleDescription}
+                  </p>
+
+                  {/* O que está incluso (com checkmarks em Vermelho Equilibrado) */}
+                  <div className="space-y-2.5 pt-4 border-t border-slate-100 mb-6">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                      O que está incluso:
+                    </span>
+                    {srv.items.map((item, idx) => (
+                      <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-700">
+                        <Check className="w-4 h-4 text-red-700 shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Ação Direta no WhatsApp: Botão em Vermelho Equilibrado (red-700) */}
+                <div className="pt-4 border-t border-slate-100">
+                  <a
+                    href={`https://wa.me/${COMPANY_INFO.phoneRaw}?text=${encodeURIComponent(srv.whatsappText)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center gap-2 py-3 px-4 text-xs sm:text-sm font-bold text-white bg-red-700 hover:bg-red-800 rounded-xl transition-all duration-200 shadow-xs hover:shadow-md cursor-pointer"
+                  >
+                    <MessageCircle className="w-4 h-4 text-white" />
+                    <span>Solicitar esse serviço</span>
+                    <ArrowRight className="w-4 h-4 opacity-90 transition-transform group-hover:translate-x-0.5" />
+                  </a>
                 </div>
               </div>
+            );
+          })}
+        </div>
 
-              {/* Bottom Actions */}
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => setSelectedService(srv)}
-                  className="text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors underline-offset-4 hover:underline"
-                >
-                  Ver detalhes
-                </button>
-
-                <a
-                  href={`https://wa.me/${COMPANY_INFO.phoneRaw}?text=${encodeURIComponent('Olá! Gostaria de saber mais e contratar o serviço de: ' + srv.title)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-rose-600 hover:text-white bg-rose-50 hover:bg-rose-500 rounded-lg transition-all"
-                >
-                  <span>Contratar</span>
-                  <ArrowRight className="w-3 h-3" />
-                </a>
-              </div>
+        {/* Caixa de Ajuda Rápida: Para quem não sabe exatamente o que precisa */}
+        <div className="mt-12 sm:mt-16 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
+          <div className="flex items-center gap-4 text-center md:text-left">
+            <div className="w-12 h-12 rounded-full bg-red-50 text-red-700 flex items-center justify-center shrink-0 hidden sm:flex border border-red-200/60">
+              <HelpCircle className="w-6 h-6" />
             </div>
-          ))}
+            <div>
+              <h4 className="text-base sm:text-lg font-bold text-slate-900">
+                Não sabe exatamente qual é o serviço ideal para o seu caso?
+              </h4>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Converse com um de nossos contadores especialistas no WhatsApp. Avaliamos a sua situação sem compromisso!
+              </p>
+            </div>
+          </div>
+
+          <a
+            href={COMPANY_INFO.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold text-white bg-red-700 hover:bg-red-800 rounded-xl shadow-xs hover:shadow-md transition-all"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>Falar com Contador no WhatsApp</span>
+          </a>
         </div>
 
       </div>
-
-      {/* Service Details Modal Drawer */}
-      {selectedService && (
-        <div 
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="service-modal-title"
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
-        >
-          <div className="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
-            <div className="flex items-start justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center">
-                  {getServiceIcon(selectedService.id)}
-                </div>
-                <div>
-                  <div className="text-xs text-slate-400 uppercase tracking-wider">{selectedService.category}</div>
-                  <h3 id="service-modal-title" className="text-xl font-bold text-slate-900">{selectedService.title}</h3>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedService(null)}
-                className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <p className="text-sm text-slate-600 leading-relaxed mb-6">
-              {selectedService.description}
-            </p>
-
-            <div className="mb-6">
-              <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-3">
-                O que está incluso no escopo:
-              </h4>
-              <ul className="space-y-2.5">
-                {selectedService.deliverables.map((item, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-xs text-slate-600">
-                    <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-100 mb-6 text-xs text-slate-600">
-              <strong className="text-slate-900">Perfil ideal:</strong> {selectedService.idealFor}
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-100">
-              <a
-                href={`https://wa.me/${COMPANY_INFO.phoneRaw}?text=${encodeURIComponent('Olá! Gostaria de solicitar uma proposta para o serviço: ' + selectedService.title)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 py-3 px-4 text-xs font-bold text-white bg-rose-500 hover:bg-rose-600 rounded-lg text-center transition-colors flex items-center justify-center gap-2"
-              >
-                <span>Solicitar Proposta para este Serviço</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href={`https://wa.me/${COMPANY_INFO.phoneRaw}?text=${encodeURIComponent('Olá! Gostaria de saber mais detalhes e valores sobre: ' + selectedService.title)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="py-3 px-4 text-xs font-semibold text-slate-700 hover:text-slate-900 border border-slate-300 rounded-lg text-center hover:bg-slate-50 transition-colors"
-              >
-                Tirar Dúvida no WhatsApp
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

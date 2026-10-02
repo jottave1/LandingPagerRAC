@@ -20,10 +20,10 @@ export function Navbar({ onOpenDiagnostic }: NavbarProps) {
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         
-        {/* Zone 1: Wordmark paired with logo mark */}
+        {/* Logo e Nome da Empresa */}
         <a 
           href="#" 
-          className="flex items-center gap-2.5 sm:gap-3 group whitespace-nowrap"
+          className="flex items-center gap-3 group whitespace-nowrap"
         >
           <img
             src={COMPANY_INFO.logoUrl}
@@ -31,14 +31,14 @@ export function Navbar({ onOpenDiagnostic }: NavbarProps) {
             onError={(e) => {
               (e.currentTarget as HTMLImageElement).src = COMPANY_INFO.logoRemoteUrl;
             }}
-            className="h-10 sm:h-12 w-auto object-contain rounded-md transition-transform group-hover:scale-105"
+            className="h-11 sm:h-14 lg:h-15 w-auto object-contain transition-transform group-hover:scale-105 drop-shadow-xs"
           />
-          <span className="text-base sm:text-xl font-bold tracking-tight text-slate-900 group-hover:text-rose-600 transition-colors">
+          <span className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 group-hover:text-rose-600 transition-colors">
             Real Assessoria Contábil
           </span>
         </a>
 
-        {/* Zone 2: 4-6 clean text navigation links */}
+        {/* Links Centrais de Navegação */}
         <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
           {navLinks.map((link) => (
             <a
@@ -51,7 +51,7 @@ export function Navbar({ onOpenDiagnostic }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Zone 3: 1-2 primary actions */}
+        {/* Ações à Direita: Telefone + Botão Falar com Contador */}
         <div className="hidden sm:flex items-center gap-3">
           <a
             href={COMPANY_INFO.whatsappUrl}
@@ -65,18 +65,18 @@ export function Navbar({ onOpenDiagnostic }: NavbarProps) {
 
           <button
             onClick={onOpenDiagnostic}
-            className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-rose-500 hover:bg-rose-600 active:bg-rose-700 rounded-lg transition-colors shadow-sm whitespace-nowrap"
+            className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 active:bg-rose-800 rounded-lg transition-colors shadow-xs whitespace-nowrap"
           >
             <span>Falar com Contador</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        {/* Mobile menu trigger */}
+        {/* Botão Menu Mobile */}
         <div className="flex sm:hidden items-center gap-2">
           <button
             onClick={onOpenDiagnostic}
-            className="px-3 py-1.5 text-xs font-semibold text-white bg-rose-500 rounded-lg whitespace-nowrap"
+            className="px-3 py-1.5 text-xs font-semibold text-white bg-rose-600 rounded-lg whitespace-nowrap"
           >
             Contato
           </button>
@@ -90,7 +90,7 @@ export function Navbar({ onOpenDiagnostic }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile drawer */}
+      {/* Menu Mobile */}
       {mobileMenuOpen && (
         <div className="lg:hidden border-b border-slate-200 bg-white px-4 pt-3 pb-5 space-y-3">
           <nav className="flex flex-col space-y-2">
@@ -120,7 +120,7 @@ export function Navbar({ onOpenDiagnostic }: NavbarProps) {
                 setMobileMenuOpen(false);
                 onOpenDiagnostic();
               }}
-              className="w-full py-2.5 text-xs font-semibold text-white bg-rose-500 rounded-lg shadow-sm"
+              className="w-full py-2.5 text-xs font-semibold text-white bg-rose-600 rounded-lg shadow-xs"
             >
               Solicitar Diagnóstico Fiscal
             </button>

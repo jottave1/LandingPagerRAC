@@ -158,56 +158,17 @@ export function LocationSection() {
 
             </div>
 
-            {/* Três Diferenciais do Atendimento Presencial */}
-            <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                Por que nossos clientes valorizam estar perto de nós?
-              </div>
-
-              <div className="space-y-3.5 text-xs text-slate-700">
-                <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-md bg-rose-50 text-rose-500 flex items-center justify-center shrink-0 mt-0.5">
-                    <Coffee className="w-3.5 h-3.5" />
-                  </div>
-                  <div>
-                    <strong className="text-slate-900 block font-semibold">Sala Privativa para Reuniões Estratégicas:</strong>
-                    Espaço confortável para planejar pró-labore, alterações de contrato social e discutir metas tributárias.
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-md bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                  </div>
-                  <div>
-                    <strong className="text-slate-900 block font-semibold">Contadores Registrados (CRC Ativo):</strong>
-                    Seu negócio é acompanhado por profissionais habilitados com registro no Conselho Regional de Contabilidade ({COMPANY_INFO.crc}).
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-md bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
-                    <Mail className="w-3.5 h-3.5" />
-                  </div>
-                  <div>
-                    <strong className="text-slate-900 block font-semibold">Sem Tickets ou Fila de Espera:</strong>
-                    Tire dúvidas no WhatsApp ou agende um horário para ser atendido pessoalmente no mesmo dia.
-                  </div>
-                </div>
-              </div>
-
-              {/* Botão de Agendamento Presencial */}
-              <div className="pt-2">
-                <a
-                  href={`https://wa.me/${COMPANY_INFO.phoneRaw}?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20visita%20ao%20escrit%C3%B3rio%20na%20Rua%20Batista%20de%20Carvalho.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all shadow-xs group"
-                >
-                  <MessageCircle className="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform" />
-                  <span>Agendar uma Visita Presencial no WhatsApp</span>
-                </a>
-              </div>
+            {/* Botão de Agendamento Presencial */}
+            <div>
+              <a
+                href={`https://wa.me/${COMPANY_INFO.phoneRaw}?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20visita%20ao%20escrit%C3%B3rio%20na%20Rua%20Batista%20de%20Carvalho.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs sm:text-sm font-bold transition-all shadow-xs hover:shadow-md cursor-pointer"
+              >
+                <MessageCircle className="w-4 h-4 text-white" />
+                <span>Agendar uma Visita Presencial no WhatsApp</span>
+              </a>
             </div>
 
           </div>

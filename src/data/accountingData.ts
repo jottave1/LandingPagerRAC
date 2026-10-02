@@ -254,7 +254,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Reforma Tributária (IBS e CBS): O que sua empresa deve começar a ajustar agora',
     excerpt: 'Com a unificação dos tributos sobre consumo, negócios do setor de serviços e comércio precisam entender o período de transição e o impacto nas margens.',
     readTime: '5 min de leitura',
-    date: 'Setembro 2026',
+    date: 'Outubro 2026',
     category: 'Tributário',
     content: [
       'A transição para o IBS (Imposto sobre Bens e Serviços) e a CBS (Contribuição sobre Bens e Serviços) entra em fases decisivas. Empresas que não prepararem seus sistemas de faturamento e classificação fiscal correm risco de perda de competitividade.',
@@ -272,7 +272,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Fator R no Simples Nacional: Como reduzir legalmente o imposto de 15,5% para 6%',
     excerpt: 'Entenda a regra legal que permite a prestadores de serviços de tecnologia, consultoria e saúde migrarem do Anexo V para o Anexo III.',
     readTime: '4 min de leitura',
-    date: 'Agosto 2026',
+    date: 'Outubro 2026',
     category: 'Economia Fiscal',
     content: [
       'Diversas atividades intelectuais e técnicas são enquadradas inicialmente no Anexo V do Simples Nacional, iniciando com uma alíquota pesada de 15,5%.',
@@ -290,7 +290,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'BPO Financeiro vs Departamento Interno: Análise comparativa de custos e segurança',
     excerpt: 'Descubra por que contratar um time terceirizado especializado em finanças custa até 70% menos do que manter funcionários CLT para o setor.',
     readTime: '6 min de leitura',
-    date: 'Julho 2026',
+    date: 'Setembro 2026',
     category: 'Gestão Financeira',
     content: [
       'Contratar um assistente financeiro próprio envolve salário, encargos trabalhistas (INSS, FGTS), 13º, férias, equipamentos, licenças de software e custos de rescisão em caso de rotatividade.',
@@ -301,6 +301,78 @@ export const BLOG_POSTS: BlogPost[] = [
       'Redução média de até 70% nos custos operacionais com pessoal administrativo',
       'Conferência cruzada diária que elimina riscos de desvios e erros de digitação',
       'Alinhamento direto entre conciliação financeira e apuração contábil'
+    ]
+  },
+  {
+    id: 'exclusao-simples-dividas',
+    title: 'Exclusão do Simples Nacional por Dívidas: Como regularizar no e-CAC e manter o CNPJ',
+    excerpt: 'A Receita Federal notifica empresas com pendências tributárias. Saiba como parcelar dívidas e evitar a perda do regime simplificado.',
+    readTime: '5 min de leitura',
+    date: 'Setembro 2026',
+    category: 'Regularização Fiscal',
+    content: [
+      'Todos os anos, a Receita Federal e as Secretarias de Fazenda Estaduais emitem Termos de Exclusão do Simples Nacional para empresas com débitos em aberto.',
+      'A exclusão do regime simplificado obriga a empresa a recolher impostos pelo Lucro Presumido ou Real, gerando aumentos dramáticos na carga tributária e perda de competitividade.',
+      'Na Real Assessoria Contábil, fazemos o levantamento imediato de todos os débitos no e-CAC, aderimos aos melhores programas de parcelamento ou transação tributária e emitimos a CND em tempo recorde.'
+    ],
+    keyTakeaways: [
+      'Varredura prévia de notificações na caixa postal do e-CAC',
+      'Adesão aos programas de parcelamento ordinário e especial',
+      'Manutenção preventiva do Simples Nacional sem interrupção de notas'
+    ]
+  },
+  {
+    id: 'distribuicao-lucros-isenta',
+    title: 'Distribuição de Lucros Isenta de IR: Regras de ouro para os sócios não caírem na malha fina',
+    excerpt: 'Retirar lucros sem pagar imposto de renda é um direito dos sócios, desde que a contabilidade formal esteja rigorosamente em dia.',
+    readTime: '4 min de leitura',
+    date: 'Agosto 2026',
+    category: 'Planejamento Societário',
+    content: [
+      'A distribuição de lucros é um dos maiores benefícios tributários para os sócios de empresas no Brasil, sendo atualmente 100% isenta de cobrança de Imposto de Renda Pessoa Física (IRPF).',
+      'Porém, para usufruir da isenção total sobre valores acima da presunção de lucro, a empresa precisa ter contabilidade regular com escrituração contábil (balanço e DRE assinados por contador habilitado).',
+      'Além disso, a empresa não pode ter débitos tributários com a Seguridade Social. Nossa equipe garante toda a documentação comprobatória para blindar sua declaração de imposto de renda.'
+    ],
+    keyTakeaways: [
+      'Necessidade de escrituração contábil formal e balanço atualizado',
+      'Regularidade fiscal com a Previdência Social como pré-requisito',
+      'Diferença entre pró-labore (tributado) e lucro distribuído (isento)'
+    ]
+  },
+  {
+    id: 'recuperacao-monofasico-pis-cofins',
+    title: 'Recuperação de PIS/COFINS Monofásico: Dinheiro de volta para farmácias, mercados e autopeças',
+    excerpt: 'Descubra como empresas do Simples Nacional recuperam até centenas de milhares de reais pagos indevidamente na revenda de produtos monofásicos.',
+    readTime: '5 min de leitura',
+    date: 'Agosto 2026',
+    category: 'Restituição Fiscal',
+    content: [
+      'No regime monofásico, os tributos de PIS e COFINS são recolhidos de forma concentrada pelo fabricante ou importador. Por isso, quando o comércio revende esses produtos, ele não deve pagar PIS/COFINS novamente.',
+      'Na prática, a imensa maioria das pequenas e médias empresas calcula a guia do Simples sobre o faturamento total sem segregar os itens monofásicos, pagando imposto em duplicidade mês após mês.',
+      'Nossa equipe realiza uma auditoria eletrônica gratuita de todas as notas fiscais emitidas nos últimos 60 meses, apura o montante pago a maior e solicita a restituição administrativa direto na conta bancária da sua empresa em até 60 dias.'
+    ],
+    keyTakeaways: [
+      'Direito de restituição administrativa dos últimos 5 anos de impostos',
+      'Aplicável a farmácias, autopeças, pet shops, perfumarias, mercados e bares',
+      'Auditoria sem custo inicial: você só paga sobre o resultado obtido'
+    ]
+  },
+  {
+    id: 'pj-ou-clt-cuidados',
+    title: 'Contratação PJ vs CLT: Como estruturar contratos e evitar passivos trabalhistas',
+    excerpt: 'A terceirização de serviços e contratação de PJs exige atenção à subordinação jurídica e habitualidade para não gerar riscos judiciais.',
+    readTime: '6 min de leitura',
+    date: 'Julho 2026',
+    category: 'Gestão Trabalhista',
+    content: [
+      'A pejotização sem planejamento adequado é um dos motivos mais frequentes de processos na Justiça do Trabalho. A caracterização de vínculo empregatício ocorre quando há habitualidade, subordinação direta e pessoalidade.',
+      'Orientamos as empresas clientes a estruturarem contratos de prestação de serviços claros, com entregas por marcos ou projetos, sem exigência de exclusividade ou controle rígido de ponto para parceiros PJ.',
+      'Dessa forma, sua empresa ganha flexibilidade operacional sem criar uma bomba-relógio de passivos trabalhistas.'
+    ],
+    keyTakeaways: [
+      'Definição clara de autonomia e escopo de entrega no contrato PJ',
+      'Eliminação de controle de ponto e subordinação para terceirizados',
+      'Conformidade integral com a jurisprudência atual do STF'
     ]
   }
 ];
