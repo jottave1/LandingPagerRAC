@@ -5,7 +5,6 @@ import {
   Users, 
   TrendingUp, 
   ShieldCheck, 
-  ArrowRight, 
   MessageCircle 
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/accountingData';
@@ -91,43 +90,29 @@ export function ServicesSection({ onSelectServiceForProposal }: ServicesSectionP
           {services.map((srv) => {
             const Icon = srv.icon;
             return (
-              <a
+              <div
                 key={srv.id}
-                href={`https://wa.me/${COMPANY_INFO.phoneRaw}?text=${encodeURIComponent(srv.whatsappMessage)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative bg-slate-50/60 hover:bg-white rounded-2xl p-8 border border-slate-200/80 hover:border-red-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                className="bg-slate-50/70 rounded-2xl p-8 border border-slate-200/80 flex flex-col justify-between shadow-2xs"
               >
                 <div>
-                  {/* Topo do Card: Ícone Minimalista e Número Editorial */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 group-hover:border-red-200 group-hover:bg-red-50 text-slate-700 group-hover:text-red-700 flex items-center justify-center transition-all duration-300 shadow-2xs">
+                  {/* Topo do Card: Ícone Minimalista */}
+                  <div className="mb-6">
+                    <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 text-slate-700 flex items-center justify-center shadow-2xs">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-sm font-semibold text-slate-300 group-hover:text-red-700 transition-colors">
-                      {srv.number}
-                    </span>
                   </div>
 
                   {/* Título do Serviço */}
-                  <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-red-700 transition-colors">
+                  <h3 className="text-xl font-bold text-slate-900 mb-3">
                     {srv.title}
                   </h3>
 
                   {/* Descrição Fluida e Objetiva */}
-                  <p className="text-sm text-slate-600 leading-relaxed font-normal mb-8">
+                  <p className="text-sm text-slate-600 leading-relaxed font-normal">
                     {srv.description}
                   </p>
                 </div>
-
-                {/* Link de Ação Elegante com Seta */}
-                <div className="pt-4 border-t border-slate-200/60 flex items-center justify-between text-sm font-semibold text-slate-900 group-hover:text-red-700 transition-colors">
-                  <span>{srv.actionText}</span>
-                  <div className="w-8 h-8 rounded-full bg-white border border-slate-200 group-hover:border-red-200 group-hover:bg-red-50 flex items-center justify-center transition-all duration-300">
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                  </div>
-                </div>
-              </a>
+              </div>
             );
           })}
         </div>
