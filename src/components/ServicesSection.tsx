@@ -4,10 +4,8 @@ import {
   Receipt, 
   Users, 
   TrendingUp, 
-  ShieldCheck, 
-  MessageCircle 
+  ShieldCheck 
 } from 'lucide-react';
-import { COMPANY_INFO } from '../data/accountingData';
 
 interface ServicesSectionProps {
   onSelectServiceForProposal?: (serviceName: string) => void;
@@ -115,28 +113,6 @@ export function ServicesSection({ onSelectServiceForProposal }: ServicesSectionP
               </div>
             );
           })}
-        </div>
-
-        {/* Chamada Simples, Leve e Direta */}
-        <div className="mt-14 pt-8 border-t border-slate-200/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <p className="text-base font-semibold text-slate-900">
-              Não tem certeza de qual serviço sua empresa precisa agora?
-            </p>
-            <p className="text-sm text-slate-500">
-              Converse com a nossa equipe e receba uma orientação sem compromisso.
-            </p>
-          </div>
-
-          <a
-            href={COMPANY_INFO.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-sm transition-all shadow-xs shrink-0"
-          >
-            <MessageCircle className="w-4 h-4" />
-            <span>Falar no WhatsApp</span>
-          </a>
         </div>
 
       </div>
